@@ -46,7 +46,7 @@ struct TOTPCodeView: View {
                         }
                     }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .disabled(!hasCode)
                 .accessibilityLabel(accessibleCode)
                 .accessibilityHint("Copies the code")

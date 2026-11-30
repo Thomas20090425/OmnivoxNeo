@@ -30,7 +30,7 @@ struct CourseAppearanceEditor: View {
     private let columns = [GridItem(.adaptive(minimum: 58, maximum: 78), spacing: 12)]
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     preview
@@ -44,7 +44,7 @@ struct CourseAppearanceEditor: View {
                             Label("Use the Suggested Look", systemImage: "arrow.uturn.backward")
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(NeoControlStyle(emphasis: .secondary))
                     }
                 }
                 .frame(maxWidth: 620)
@@ -53,12 +53,12 @@ struct CourseAppearanceEditor: View {
             }
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle(Text("Course Icon"))
+            .neoNavigationTitle(Text("Course Icon"))
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .confirmationAction) {
                     Button {
                         dismiss()
                     } label: {
@@ -123,7 +123,7 @@ struct CourseAppearanceEditor: View {
                                 in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                             )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .accessibilityLabel(Text(symbol))
                     .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
                 }
@@ -158,7 +158,7 @@ struct CourseAppearanceEditor: View {
                                 }
                             }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .accessibilityLabel(Text(palette.id))
                     .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
                 }

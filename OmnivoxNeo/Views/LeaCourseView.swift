@@ -50,11 +50,11 @@ struct LeaCourseView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(course.code)
+        .neoNavigationTitle(course.code)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
-        .sheet(isPresented: $isEditingAppearance) {
+        .neoSheet(isPresented: $isEditingAppearance) {
             CourseAppearanceEditor(code: course.code, title: store.displayTitle(for: course))
         }
         .task {
@@ -91,7 +91,7 @@ struct LeaCourseView: View {
                                 .offset(x: 4, y: 4)
                         }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .accessibilityLabel(Text("Change Icon"))
 
                 VStack(alignment: .leading, spacing: 5) {
@@ -126,7 +126,7 @@ struct LeaCourseView: View {
     private var tiles: some View {
         LazyVGrid(columns: columns, spacing: 12) {
             if let section = course.section(.documents) {
-                NavigationLink(value: LeaRoute.documents(course)) {
+                NeoNavigationLink(value: LeaRoute.documents(course)) {
                     LeaTile(
                         symbol: "doc.text.fill",
                         title: section.label,
@@ -139,7 +139,7 @@ struct LeaCourseView: View {
             }
 
             if let section = course.section(.assignments) {
-                NavigationLink(value: LeaRoute.assignments(course)) {
+                NeoNavigationLink(value: LeaRoute.assignments(course)) {
                     LeaTile(
                         symbol: "tray.and.arrow.up.fill",
                         title: section.label,
@@ -152,7 +152,7 @@ struct LeaCourseView: View {
             }
 
             if let section = course.section(.grades) {
-                NavigationLink(value: LeaRoute.grades(course)) {
+                NeoNavigationLink(value: LeaRoute.grades(course)) {
                     LeaTile(
                         symbol: "chart.line.uptrend.xyaxis",
                         title: section.label,
@@ -168,7 +168,7 @@ struct LeaCourseView: View {
             // which at Dawson is switched off in nearly every course. A tile is
             // for somewhere worth going.
             if let section = course.section(.announcements), !section.announcements.isEmpty {
-                NavigationLink(value: LeaRoute.announcements(course)) {
+                NeoNavigationLink(value: LeaRoute.announcements(course)) {
                     LeaTile(
                         symbol: "megaphone.fill",
                         title: section.label,
@@ -184,7 +184,7 @@ struct LeaCourseView: View {
             // directory: a student looking for a reading is looking inside the
             // class it was set for.
             if let sites = store.sites(forCourseCode: course.code), sites.url != nil {
-                NavigationLink(value: LeaRoute.teacherSites(course, sites)) {
+                NeoNavigationLink(value: LeaRoute.teacherSites(course, sites)) {
                     LeaTile(
                         symbol: "link",
                         title: String(localized: "Websites"),
@@ -515,7 +515,7 @@ struct LeaAnnouncementsView: View {
                         ForEach(Array(announcements.enumerated()), id: \.element.id) { index, item in
                             if index > 0 { Divider().padding(.leading, 16) }
                             if item.url != nil {
-                                NavigationLink(value: LeaRoute.announcement(course, item)) {
+                                NeoNavigationLink(value: LeaRoute.announcement(course, item)) {
                                     LeaCourseView.announcementRow(item)
                                 }
                                 .buttonStyle(LeaPressStyle())
@@ -536,9 +536,9 @@ struct LeaAnnouncementsView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text("Announcements"))
+        .neoNavigationTitle(Text("Announcements"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
     }
 }
@@ -606,9 +606,9 @@ struct LeaAnnouncementView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text("Announcement"))
+        .neoNavigationTitle(Text("Announcement"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
         .task {
             if let url = summary.url { store.loadAnnouncement(at: url) }

@@ -68,6 +68,7 @@ final class LeaReaderSession: ObservableObject {
 struct LeaFileReaderView: View {
     let file: LeaOpenedFile
     @StateObject private var session: LeaReaderSession
+    @FocusState private var searchFocused: Bool
 
     init(file: LeaOpenedFile, session: LeaReaderSession? = nil) {
         self.file = file
@@ -105,15 +106,15 @@ struct LeaFileReaderView: View {
                 unreadable
             }
         }
-        .navigationTitle(file.title)
+        .neoNavigationTitle(file.title)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         // Reading a set of slides should get the whole screen, and the tab bar
         // is not somewhere to go from here.
-        .toolbar(.hidden, for: .tabBar)
+
         #endif
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+        .neoToolbar {
+            NeoToolbarItem(placement: .primaryAction) {
                 ShareLink(item: file.url) {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
@@ -125,7 +126,7 @@ struct LeaFileReaderView: View {
                 // page itself full-width, but it needs something to ask
                 // with: as a pushed screen there is no search bar sitting
                 // under the title waiting to be tapped.
-                ToolbarItem(placement: .primaryAction) {
+                NeoToolbarItem(placement: .primaryAction) {
                     Button {
                         session.isSearching = true
                     } label: {
@@ -133,7 +134,7 @@ struct LeaFileReaderView: View {
                     }
                 }
 
-                ToolbarItem(placement: .primaryAction) {
+                NeoToolbarItem(placement: .primaryAction) {
                     Button {
                         print(file: file.url, title: file.title)
                     } label: {
@@ -144,7 +145,7 @@ struct LeaFileReaderView: View {
             #endif
 
             if isPDF {
-                ToolbarItem(placement: .status) {
+                NeoToolbarItem(placement: .status) {
                     if session.query.isEmpty {
                         if session.pageCount > 0 {
                             Text("\(session.currentPage) / \(session.pageCount)")
@@ -158,12 +159,34 @@ struct LeaFileReaderView: View {
             }
         }
         .onChange(of: session.query) { _, _ in session.matchIndex = 0 }
-        .searchable(
-            text: $session.query,
-            isPresented: $session.isSearching,
-            placement: .toolbar,
-            prompt: Text("Search in document")
-        )
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if isPDF && session.isSearching {
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
+                    TextField("Search in document", text: $session.query)
+                        .textFieldStyle(NeoTextFieldStyle())
+                        .focused($searchFocused)
+                        .onSubmit {
+                            if session.matchCount > 0 { session.matchIndex = (session.matchIndex + 1) % session.matchCount }
+                        }
+                    Button("Done") { closeSearch() }
+                }
+                .padding(12)
+                .background(Neo.surface)
+            }
+        }
+        .neoCommands([
+            NeoCommand(id: "document.search", title: "Search in Document", key: "f", isEnabled: isPDF,
+                       action: { session.isSearching = true; searchFocused = true }),
+            NeoCommand(id: "document.search.close", title: "Close Search", key: .escape, modifiers: [],
+                       isEnabled: session.isSearching, action: closeSearch)
+        ])
+        .onChange(of: session.isSearching) { _, shown in searchFocused = shown }
+
+    }
+
+    private func closeSearch() {
+        session.isSearching = false; searchFocused = false; session.query = ""
     }
 
     /// "3 of 12", and the two arrows that make the count worth printing.

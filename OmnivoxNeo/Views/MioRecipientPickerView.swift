@@ -54,9 +54,9 @@ struct MioRecipientPicker: View {
             .animation(.snappy(duration: 0.25), value: session.pickerNotice)
             .animation(.easeInOut(duration: 0.2), value: session.pickerActivity)
             .background(NeoBackground())
-            .navigationTitle(Text(title))
+            .neoNavigationTitle(Text(title))
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
             // Added somebody: said with a tap you can feel, because the row
             // itself does not move and the only other evidence is a chip
@@ -73,8 +73,8 @@ struct MioRecipientPicker: View {
             // The edge swipe is the same door as the arrow, so it closes with
             // it: a gesture that abandons the selection is the gesture that
             // breaks the picker.
-            .interactiveDismissDisabled(session.pickerFailure == nil)
-            .toolbar {
+            .neoInteractiveDismissDisabled(session.pickerFailure == nil)
+            .neoToolbar {
                 // Back only ever moves *inside* the picker — up from a search
                 // or a class list to the menu. It is not a way out.
                 //
@@ -87,7 +87,7 @@ struct MioRecipientPicker: View {
                 // Back that discarded the removal and put the name straight
                 // back in the To field.
                 if canGoUpAScreen {
-                    ToolbarItem(placement: .navigation) {
+                    NeoToolbarItem(placement: .navigation) {
                         Button {
                             goBack()
                         } label: {
@@ -99,7 +99,7 @@ struct MioRecipientPicker: View {
                 // No Cancel here on purpose. This screen is one step of writing
                 // a message, not a thing of its own to abandon — and the Cancel
                 // that throws the whole message away belongs on the message.
-                ToolbarItem(placement: .primaryAction) {
+                NeoToolbarItem(placement: .primaryAction) {
                     if isCommitting {
                         ProgressView()
                     } else {
@@ -126,7 +126,7 @@ struct MioRecipientPicker: View {
                 // `content` shows MIO's own page whenever the screen is not
                 // one it recognises.
                 if AppRelease.channel == .internalBuild {
-                    ToolbarItem(placement: .secondaryAction) {
+                    NeoToolbarItem(placement: .secondaryAction) {
                         Button {
                             showsOriginal.toggle()
                         } label: {
@@ -200,7 +200,7 @@ struct MioRecipientPicker: View {
                 }
                 .padding(.horizontal, 28)
                 .padding(.vertical, 24)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(Neo.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .shadow(color: .black.opacity(0.18), radius: 18, y: 6)
             }
             // The point of it: taps land here and go nowhere.
@@ -232,12 +232,12 @@ struct MioRecipientPicker: View {
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .accessibilityLabel(Text("Dismiss"))
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(.regularMaterial, in: Capsule())
+            .background(Neo.surface, in: Capsule())
             .overlay(Capsule().strokeBorder(Color.primary.opacity(0.06), lineWidth: 1))
             .shadow(color: .black.opacity(0.14), radius: 10, y: 3)
             .padding(.horizontal, 16)
@@ -285,7 +285,7 @@ struct MioRecipientPicker: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(.ultraThinMaterial)
+                .background(Neo.surface)
             }
             MioPickerWebView(webView: webView)
         }
@@ -340,7 +340,7 @@ struct MioRecipientPicker: View {
             if page.isBusy {
                 ProgressView()
                     .padding(20)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(Neo.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         }
     }
@@ -384,7 +384,7 @@ struct MioRecipientPicker: View {
                             .background(Neo.accent.opacity(0.12), in: Capsule())
                             .foregroundStyle(Neo.accent)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(NeoControlStyle())
                         .accessibilityLabel(Text(person.name))
                         .accessibilityHint(Text("Removes this recipient"))
                     }
@@ -519,7 +519,7 @@ struct MioRecipientPicker: View {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(.tertiary)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(NeoControlStyle())
                         .accessibilityLabel(Text("Clear search"))
                     }
                 }
@@ -572,7 +572,7 @@ struct MioRecipientPicker: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                             Spacer(minLength: 8)
-                            Menu {
+                            NeoMenu {
                                 ForEach(filter.choices) { choice in
                                     Button {
                                         Task { await session.pickerFilter(filter.id, to: choice.id) }
@@ -803,7 +803,7 @@ struct MioRecipientPicker: View {
             )
             .foregroundStyle(isOn ? Neo.accent : Color.secondary)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 

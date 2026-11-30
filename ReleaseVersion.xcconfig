@@ -1,3 +1,3 @@
-// Shared by the app and its widget for every build configuration.
+// Shared by the host, widgets, and Neo Apps share extension in every configuration.
 MARKETING_VERSION = 0.0.6
 CURRENT_PROJECT_VERSION = 3

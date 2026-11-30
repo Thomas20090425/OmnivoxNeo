@@ -254,7 +254,7 @@ struct MioFormattingBar: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
         }
-        .background(.ultraThinMaterial)
+        .background(Neo.surface)
     }
 
     private var divider: some View {
@@ -282,13 +282,13 @@ struct MioFormattingBar: View {
                 )
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityLabel(Text(label))
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private var sizeMenu: some View {
-        Menu {
+        NeoMenu {
             ForEach(RichTextController.sizes, id: \.self) { size in
                 Button("\(Int(size)) pt") { controller.setSize(size) }
             }
@@ -308,7 +308,7 @@ struct MioFormattingBar: View {
     }
 
     private var colourMenu: some View {
-        Menu {
+        NeoMenu {
             ForEach(Array(RichTextController.colours.enumerated()), id: \.offset) { _, choice in
                 Button {
                     controller.setColour(choice.colour)

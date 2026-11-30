@@ -57,9 +57,9 @@ struct AboutTheAuthorView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle("About")
+        .neoNavigationTitle("About")
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
     }
 
@@ -208,6 +208,6 @@ struct AboutTheAuthorView: View {
             .padding(.vertical, 11)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
     }
 }

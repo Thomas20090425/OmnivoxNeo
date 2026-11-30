@@ -63,13 +63,13 @@ struct LeaAssignmentsView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text("Assignments"))
+        .neoNavigationTitle(Text("Assignments"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
         .task { store.loadAssignments(for: course) }
         .refreshable { store.reloadAssignments(for: course) }
-        .alert(
+        .neoAlert(
             Text("Couldn’t open that"),
             isPresented: Binding(get: { downloadError != nil }, set: { if !$0 { downloadError = nil } })
         ) {

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		AA000000000000000000000C /* OmnivoxNeoWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* OmnivoxNeoWidgets.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BB000000000000000000000C /* NeoAppsShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* NeoAppsShare.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -17,6 +18,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = AA0000000000000000000003;
 			remoteInfo = OmnivoxNeoWidgets;
+		};
+		BB000000000000000000000E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E9B44FAC304A8ECA008B5EC7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BB0000000000000000000003;
+			remoteInfo = NeoAppsShare;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -28,6 +36,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				AA000000000000000000000C /* OmnivoxNeoWidgets.appex in Embed Foundation Extensions */,
+				BB000000000000000000000C /* NeoAppsShare.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -37,10 +46,18 @@
 /* Begin PBXFileReference section */
 		AA0000000000000000000004 /* OmnivoxNeoWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OmnivoxNeoWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA00000000000000000000F1 /* ReleaseVersion.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ReleaseVersion.xcconfig; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* NeoAppsShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NeoAppsShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E9B44FB4304A8ECA008B5EC7 /* OmnivoxNeo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OmnivoxNeo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BB000000000000000000000F /* Exceptions for "NeoAppsShare" folder in "NeoAppsShare" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = BB0000000000000000000003 /* NeoAppsShare */;
+		};
 		E9F2C9373065ED3500725E3C /* Exceptions for "OmnivoxNeoShared" folder in "OmnivoxNeoWidgets" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -56,6 +73,19 @@
 		AA0000000000000000000002 /* OmnivoxNeoWidgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = OmnivoxNeoWidgets;
+			sourceTree = "<group>";
+		};
+		BB0000000000000000000001 /* NeoAppsShare */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BB000000000000000000000F /* Exceptions for "NeoAppsShare" folder in "NeoAppsShare" target */,
+			);
+			path = NeoAppsShare;
+			sourceTree = "<group>";
+		};
+		BB0000000000000000000002 /* NeoAppsShareShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NeoAppsShareShared;
 			sourceTree = "<group>";
 		};
 		E9B44FB6304A8ECA008B5EC7 /* OmnivoxNeo */ = {
@@ -81,6 +111,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BB0000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E9B44FB1304A8ECA008B5EC7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -95,6 +132,8 @@
 			isa = PBXGroup;
 			children = (
 				AA00000000000000000000F1 /* ReleaseVersion.xcconfig */,
+				BB0000000000000000000001 /* NeoAppsShare */,
+				BB0000000000000000000002 /* NeoAppsShareShared */,
 				AA0000000000000000000002 /* OmnivoxNeoWidgets */,
 				E9F2C9303065ED3400725E3C /* OmnivoxNeoShared */,
 				E9B44FB6304A8ECA008B5EC7 /* OmnivoxNeo */,
@@ -107,6 +146,7 @@
 			children = (
 				E9B44FB4304A8ECA008B5EC7 /* OmnivoxNeo.app */,
 				AA0000000000000000000004 /* OmnivoxNeoWidgets.appex */,
+				BB0000000000000000000004 /* NeoAppsShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -136,6 +176,29 @@
 			productReference = AA0000000000000000000004 /* OmnivoxNeoWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		BB0000000000000000000003 /* NeoAppsShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BB0000000000000000000008 /* Build configuration list for PBXNativeTarget "NeoAppsShare" */;
+			buildPhases = (
+				BB0000000000000000000005 /* Sources */,
+				BB0000000000000000000006 /* Frameworks */,
+				BB0000000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BB0000000000000000000001 /* NeoAppsShare */,
+				BB0000000000000000000002 /* NeoAppsShareShared */,
+			);
+			name = NeoAppsShare;
+			packageProductDependencies = (
+			);
+			productName = NeoAppsShare;
+			productReference = BB0000000000000000000004 /* NeoAppsShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		E9B44FB3304A8ECA008B5EC7 /* OmnivoxNeo */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E9B44FBF304A8ECB008B5EC7 /* Build configuration list for PBXNativeTarget "OmnivoxNeo" */;
@@ -149,8 +212,10 @@
 			);
 			dependencies = (
 				AA000000000000000000000D /* PBXTargetDependency */,
+				BB000000000000000000000D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				BB0000000000000000000002 /* NeoAppsShareShared */,
 				E9B44FB6304A8ECA008B5EC7 /* OmnivoxNeo */,
 				E9F2C9303065ED3400725E3C /* OmnivoxNeoShared */,
 			);
@@ -172,6 +237,9 @@
 				LastUpgradeCheck = 2650;
 				TargetAttributes = {
 					AA0000000000000000000003 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					BB0000000000000000000003 = {
 						CreatedOnToolsVersion = 26.5;
 					};
 					E9B44FB3304A8ECA008B5EC7 = {
@@ -196,12 +264,20 @@
 			targets = (
 				E9B44FB3304A8ECA008B5EC7 /* OmnivoxNeo */,
 				AA0000000000000000000003 /* OmnivoxNeoWidgets */,
+				BB0000000000000000000003 /* NeoAppsShare */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		AA0000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB0000000000000000000007 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -225,6 +301,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BB0000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E9B44FB0304A8ECA008B5EC7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -240,6 +323,12 @@
 			platformFilter = ios;
 			target = AA0000000000000000000003 /* OmnivoxNeoWidgets */;
 			targetProxy = AA000000000000000000000E /* PBXContainerItemProxy */;
+		};
+		BB000000000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = BB0000000000000000000003 /* NeoAppsShare */;
+			targetProxy = BB000000000000000000000E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -297,6 +386,64 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BB0000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = NeoAppsShare/NeoAppsShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = V3C22X6SVS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoAppsShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tjokas.OmnivoxNeo.NeoAppsShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BB000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = NeoAppsShare/NeoAppsShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = V3C22X6SVS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NeoAppsShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tjokas.OmnivoxNeo.NeoAppsShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -428,6 +575,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = OmnivoxNeo/OmnivoxNeoApp.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = OmnivoxNeo/OmnivoxNeoApp.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = OmnivoxNeo/OmnivoxNeo.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = V3C22X6SVS;
 				ENABLE_APP_SANDBOX = YES;
@@ -435,10 +583,14 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OmnivoxNeo-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "OmniVox Neo";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Omnivox Neo adds your coursework deadlines and campus events to a calendar of its own, and keeps it up to date as your portal changes.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The Neo App you choose uses the camera to capture documents or images when you request it.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock your securely saved OmniVox password and protect your school information.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The Neo App you choose uses the microphone to record audio when you request it.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "The Neo App you choose accesses your photo library when you request a photo feature.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -450,14 +602,16 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*]" = 18.4;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tjokas.OmnivoxNeo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -478,6 +632,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = OmnivoxNeo/OmnivoxNeoApp.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = OmnivoxNeo/OmnivoxNeoApp.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = OmnivoxNeo/OmnivoxNeo.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = V3C22X6SVS;
 				ENABLE_APP_SANDBOX = YES;
@@ -485,10 +640,14 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OmnivoxNeo-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "OmniVox Neo";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Omnivox Neo adds your coursework deadlines and campus events to a calendar of its own, and keeps it up to date as your portal changes.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The Neo App you choose uses the camera to capture documents or images when you request it.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock your securely saved OmniVox password and protect your school information.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The Neo App you choose uses the microphone to record audio when you request it.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "The Neo App you choose accesses your photo library when you request a photo feature.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -500,14 +659,16 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphonesimulator*]" = 18.4;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tjokas.OmnivoxNeo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -528,6 +689,15 @@
 			buildConfigurations = (
 				AA0000000000000000000009 /* Debug */,
 				AA000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BB0000000000000000000008 /* Build configuration list for PBXNativeTarget "NeoAppsShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB0000000000000000000009 /* Debug */,
+				BB000000000000000000000A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

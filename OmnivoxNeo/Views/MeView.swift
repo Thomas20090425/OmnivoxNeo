@@ -19,8 +19,8 @@ struct MeView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
+        NeoNavigationStack {
+            NeoList {
                 Section {
                     Button {
                         showsProfileSwitcher = true
@@ -64,7 +64,7 @@ struct MeView: View {
                         .padding(.vertical, 4)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .accessibilityHint("Switches between accounts or adds one")
                 } footer: {
                     Text("More than one student can use this device. Each account keeps its own schedule, password and authenticator.")
@@ -76,7 +76,7 @@ struct MeView: View {
                 if !SchoolExtensions.destinations(for: model).isEmpty {
                     Section {
                         ForEach(SchoolExtensions.destinations(for: model)) { place in
-                            NavigationLink {
+                            NeoNavigationLink {
                                 place.content
                             } label: {
                                 SettingsRowLabel(
@@ -99,7 +99,7 @@ struct MeView: View {
                 // lawyer can find, so it gets a row of its own rather than a
                 // line inside the licence.
                 Section {
-                    NavigationLink {
+                    NeoNavigationLink {
                         AboutTheAuthorView()
                     } label: {
                         SettingsRowLabel(
@@ -117,7 +117,7 @@ struct MeView: View {
                 // is the end of the screen because it is the end of the
                 // session — nothing should sit below it.
                 Section {
-                    NavigationLink {
+                    NeoNavigationLink {
                         AppSettingsView(model: model)
                     } label: {
                         SettingsRowLabel(
@@ -128,7 +128,7 @@ struct MeView: View {
                     }
                     .accessibilityHint("Opens application settings")
 
-                    NavigationLink {
+                    NeoNavigationLink {
                         CommunityFeedbackView()
                     } label: {
                         SettingsRowLabel(
@@ -160,12 +160,12 @@ struct MeView: View {
             }
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle("Account")
+            .neoNavigationTitle("Account")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
+            .neoNavigationBarTitleDisplayMode(.large)
             #endif
         }
-        .sheet(isPresented: $showsProfileSwitcher) {
+        .neoSheet(isPresented: $showsProfileSwitcher) {
             ProfileSwitcherView(
                 profileStore: profileStore,
                 currentProfileID: model.activeProfileID
@@ -174,7 +174,7 @@ struct MeView: View {
         // Logging out and deleting are genuinely different outcomes, so the
         // choice is made here rather than buried behind a single destructive
         // button whose meaning the student has to guess.
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text(Loc.text("Log Out of %@?", profile?.accountLabel ?? Loc.text("this account"))),
             isPresented: $showsRemoveAccountOptions,
             titleVisibility: .visible
@@ -228,9 +228,9 @@ private struct AppSettingsView: View {
     @ObservedObject private var language = AppLanguageStore.shared
 
     var body: some View {
-        List {
+        NeoList {
             Section {
-                Toggle(isOn: biometricLockBinding) {
+                NeoToggle(isOn: biometricLockBinding) {
                     HStack(spacing: 12) {
                         SettingsIcon(systemImage: "faceid", tint: Neo.accent)
 
@@ -243,7 +243,7 @@ private struct AppSettingsView: View {
                         }
                     }
                 }
-                .toggleStyle(.switch)
+
                 .tint(Neo.accent)
                 .disabled(
                     isUpdatingLock
@@ -262,7 +262,7 @@ private struct AppSettingsView: View {
             }
 
             Section {
-                NavigationLink {
+                NeoNavigationLink {
                     PersonalizationSettingsView()
                 } label: {
                     HStack(spacing: 12) {
@@ -283,7 +283,7 @@ private struct AppSettingsView: View {
             }
 
             Section {
-                Picker(selection: languageBinding) {
+                NeoPicker(selection: languageBinding) {
                     ForEach(AppLanguage.allCases) { option in
                         Text(option.nativeName).tag(option)
                     }
@@ -308,7 +308,7 @@ private struct AppSettingsView: View {
             // information is written to the device at all, and somebody
             // looking for that should find it without reading the rest.
             Section {
-                Toggle(isOn: Binding(
+                NeoToggle(isOn: Binding(
                     get: { model.keepsInformationOnDevice },
                     set: { model.setFastUnlockEnabled($0) }
                 )) {
@@ -424,17 +424,17 @@ private struct AppSettingsView: View {
         }
         #if os(iOS)
         .listStyle(.insetGrouped)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #else
         .listStyle(.inset)
         #endif
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle("App Settings")
-        .sheet(item: $reading) { document in
+        .neoNavigationTitle("App Settings")
+        .neoSheet(item: $reading) { document in
             LegalDocumentSheet(document: document)
         }
-        .sheet(isPresented: $showTOTPSetup) {
+        .neoSheet(isPresented: $showTOTPSetup) {
             loadTOTPSecret()
         } content: {
             TOTPGuidedSetupView(model: model)
@@ -442,7 +442,7 @@ private struct AppSettingsView: View {
         .task {
             loadTOTPSecret()
         }
-        .alert("Remove Built-in Authenticator?", isPresented: $showTOTPDeleteConfirmation) {
+        .neoAlert("Remove Built-in Authenticator?", isPresented: $showTOTPDeleteConfirmation) {
             Button("Remove", role: .destructive) {
                 deleteTOTP()
             }

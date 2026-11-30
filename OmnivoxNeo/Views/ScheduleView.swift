@@ -3,11 +3,9 @@ import SwiftUI
 struct ScheduleView: View {
     @ObservedObject var model: AppModel
     @ObservedObject private var readState: AgendaReadState
-    @Environment(\.prefersSplitLayout) private var prefersSplitLayout
 
     @State private var selectedDay = Date()
     @State private var showsAgenda = false
-    @State private var splitColumns: NavigationSplitViewVisibility = .doubleColumn
 
     init(model: AppModel) {
         self.model = model
@@ -37,39 +35,19 @@ struct ScheduleView: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { timeline in
-            Group {
-                if prefersSplitLayout {
-                    // A closed Duo has one compact page. Its open display has
-                    // room for the date and status beside that day's classes.
-                    // NavigationSplitView also moves its panes around the
-                    // folding region when the inner display is partly folded.
-                    NavigationSplitView(columnVisibility: $splitColumns) {
-                        overviewColumn(now: timeline.date)
-                            .navigationSplitViewColumnWidth(
-                                min: SplitColumn.minWidth,
-                                ideal: SplitColumn.idealWidth,
-                                max: SplitColumn.maxWidth
-                            )
-                    } detail: {
-                        NavigationStack {
-                            scheduleColumn(now: timeline.date)
-                        }
-                    }
-                    .navigationSplitViewStyle(.balanced)
-                } else {
-                    NavigationStack {
-                        compactColumn(now: timeline.date)
-                    }
-                }
+        NeoNavigationStack {
+            TimelineView(.periodic(from: .now, by: 1)) { timeline in
+                schedulePage(now: timeline.date)
             }
         }
-        .sheet(isPresented: $showsAgenda) {
+        .neoSheet(isPresented: $showsAgenda) {
             AgendaView(model: model)
         }
     }
 
-    private func compactColumn(now: Date) -> some View {
+    /// The same reading order at every window width: date, status, classes.
+    /// A wider display adds breathing room without adding navigation columns.
+    private func schedulePage(now: Date) -> some View {
         page {
             greetingView(at: now)
             dayPicker
@@ -77,38 +55,11 @@ struct ScheduleView: View {
             scheduleSection(now: now)
             sessionError
         }
-        // The compact bar retains the greeting after the full name scrolls
-        // away. The calendar action stays in the system toolbar so Duo can
-        // place it on its vertical edge.
-        .navigationTitle(Self.anonymousGreetingKey(for: calendar.component(.hour, from: now)))
+        .neoNavigationTitle(Self.anonymousGreetingKey(for: calendar.component(.hour, from: now)))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
-        .toolbar { agendaToolbar }
-    }
-
-    private func overviewColumn(now: Date) -> some View {
-        page {
-            greetingView(at: now)
-            dayPicker
-            statusView(at: now)
-        }
-        .navigationTitle("Home")
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        #endif
-    }
-
-    private func scheduleColumn(now: Date) -> some View {
-        page {
-            scheduleSection(now: now)
-            sessionError
-        }
-        .navigationTitle("Schedule")
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        #endif
-        .toolbar { agendaToolbar }
+        .neoToolbar { agendaToolbar }
     }
 
     private func page<Content: View>(@ViewBuilder content: () -> Content) -> some View {
@@ -150,10 +101,10 @@ struct ScheduleView: View {
         }
     }
 
-    @ToolbarContentBuilder
-    private var agendaToolbar: some ToolbarContent {
+    @ViewBuilder
+    private var agendaToolbar: some View {
         if showsAgendaButton {
-            ToolbarItem(placement: .primaryAction) {
+            NeoToolbarItem(placement: .primaryAction) {
                 agendaButton
             }
         }
@@ -194,7 +145,7 @@ struct ScheduleView: View {
                     .background(Neo.surface, in: Circle())
                     .contentShape(Circle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
             .accessibilityLabel("Previous day")
 
             Button {
@@ -211,10 +162,10 @@ struct ScheduleView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
             .accessibilityHint("Return to today")
 
             Button {
@@ -226,7 +177,7 @@ struct ScheduleView: View {
                     .background(Neo.surface, in: Circle())
                     .contentShape(Circle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
             .accessibilityLabel("Next day")
         }
     }
@@ -238,20 +189,15 @@ struct ScheduleView: View {
         }
 
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Schedule")
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(.primary)
-
-                Spacer()
-
-                if model.isRefreshingSchedule {
-                    ProgressView()
-                        .controlSize(.small)
-                } else if let refreshed = model.lastScheduleRefresh {
-                    Text("Updated \(relativeTime(refreshed, now: now))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    scheduleHeading
+                    Spacer(minLength: 12)
+                    refreshStatus(now: now)
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    scheduleHeading
+                    refreshStatus(now: now)
                 }
             }
 
@@ -282,6 +228,25 @@ struct ScheduleView: View {
                     )
                 }
             }
+        }
+    }
+
+    private var scheduleHeading: some View {
+        Text("Schedule")
+            .font(.title2.weight(.bold))
+            .foregroundStyle(.primary)
+    }
+
+    @ViewBuilder
+    private func refreshStatus(now: Date) -> some View {
+        if model.isRefreshingSchedule {
+            ProgressView()
+                .controlSize(.small)
+        } else if let refreshed = model.lastScheduleRefresh {
+            Text("Updated \(relativeTime(refreshed, now: now))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -351,6 +316,7 @@ private struct StatusHero: View {
     // is a static read, which SwiftUI cannot see as a dependency.
     @ObservedObject private var accentStore = Personalization.shared
     let status: ScheduleStatus
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The hero follows the student's accent.
     ///
@@ -367,7 +333,11 @@ private struct StatusHero: View {
     private var isLive: Bool { status.kind == .classWindow }
 
     var body: some View {
-        HStack(spacing: 18) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 18))
+            : AnyLayout(HStackLayout(spacing: 18))
+
+        layout {
             ZStack {
                 Circle()
                     .fill(.white.opacity(0.18))
@@ -392,7 +362,7 @@ private struct StatusHero: View {
                 Text(status.detail)
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.90))
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer(minLength: 0)
@@ -430,12 +400,15 @@ private struct CourseCard: View {
     let isHighlighted: Bool
     let timeZone: TimeZone
 
+    @ScaledMetric(relativeTo: .subheadline) private var timeColumnWidth: CGFloat = 84
+
     var body: some View {
         HStack(spacing: 16) {
             VStack(spacing: 4) {
                 Text(time(meeting.start))
                     .font(.subheadline.monospacedDigit().weight(.bold))
                     .foregroundStyle(.primary)
+                    .lineLimit(1).minimumScaleFactor(0.85)
 
                 Capsule()
                     .fill(isHighlighted ? Neo.live : Neo.accent.opacity(0.22))
@@ -444,8 +417,9 @@ private struct CourseCard: View {
                 Text(time(meeting.end))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
+                    .lineLimit(1).minimumScaleFactor(0.85)
             }
-            .frame(width: 66)
+            .frame(width: timeColumnWidth)
 
             VStack(alignment: .leading, spacing: 7) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {

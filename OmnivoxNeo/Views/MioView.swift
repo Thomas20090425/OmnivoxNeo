@@ -23,7 +23,6 @@ struct MioView: View {
 
     @State private var isShowingFolders = false
     @State private var composing: MioDraft.Intent?
-    @State private var columns: NavigationSplitViewVisibility = .doubleColumn
     /// Which message is waiting on an answer to "are you sure".
     @State private var pendingDelete: MioMessage?
     /// Pushed programmatically rather than by `NavigationLink`, because the
@@ -76,28 +75,35 @@ struct MioView: View {
             if !prefersSplitLayout { noticeBanner }
         }
         .overlay { folderDrawer }
-        .sheet(item: $composing) { intent in
+        .neoCommands([
+            NeoCommand(id: "mio.search", title: "Search Messages", key: "f", action: { isSearching = true }),
+            NeoCommand(id: "mio.compose", title: "New Message", key: "n", isEnabled: limitation == nil, action: { composing = .new }),
+            NeoCommand(id: "mio.close", title: "Close Message", key: "w", isEnabled: selected != nil, action: { path.removeAll() }),
+            NeoCommand(id: "mio.folders.close", title: "Close Folders", key: .escape, modifiers: [], isEnabled: isShowingFolders, action: { showFolders(false) })
+        ])
+        .neoSheet(item: $composing) { intent in
             MioComposeView(store: store, intent: intent)
         }
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text("Delete This Message?"),
             isPresented: Binding(
                 get: { pendingDelete != nil },
                 set: { if !$0 { pendingDelete = nil } }
             ),
-            titleVisibility: .visible,
-            presenting: pendingDelete
-        ) { message in
-            Button(
-                store.deletingIsPermanent ? "Delete Permanently" : "Delete",
-                role: .destructive
-            ) {
-                if selected?.id == message.id { path.removeAll() }
-                store.delete(message)
+            titleVisibility: .visible
+        ) {
+            if let message = pendingDelete {
+                Button(
+                    store.deletingIsPermanent ? "Delete Permanently" : "Delete",
+                    role: .destructive
+                ) {
+                    if selected?.id == message.id { path.removeAll() }
+                    store.delete(message)
+                }
             }
             Button("Cancel", role: .cancel) {}
-        } message: { message in
-            Text(deleteExplanation(for: message))
+        } message: {
+            if let message = pendingDelete { Text(deleteExplanation(for: message)) }
         }
     }
 
@@ -113,12 +119,9 @@ struct MioView: View {
 
     /// A phone: the list is the screen, and a message is pushed on top of it.
     private var stackBody: some View {
-        NavigationStack(path: compactPath) {
+        NeoNavigationStack(path: compactPath) {
             listColumn
-                #if os(iOS)
-                .navigationBarHidden(true)
-                #endif
-                .navigationDestination(for: MioMessage.self) { message in
+                .neoNavigationDestination(for: MioMessage.self) { message in
                     MioMessageView(store: store, message: message) { intent in
                         composing = intent
                     }
@@ -136,18 +139,11 @@ struct MioView: View {
     /// no reason at all, and the list you were working through disappeared
     /// every time you looked at something.
     private var splitBody: some View {
-        NavigationSplitView(columnVisibility: $columns) {
+        NeoSplitPane(minimum: SplitColumn.minWidth, ideal: SplitColumn.idealWidth,
+                     maximum: SplitColumn.maxWidth) {
             listColumn
-                .navigationSplitViewColumnWidth(
-                    min: SplitColumn.minWidth,
-                    ideal: SplitColumn.idealWidth,
-                    max: SplitColumn.maxWidth
-                )
-                #if os(iOS)
-                .navigationBarHidden(true)
-                #endif
         } detail: {
-            NavigationStack {
+            NeoNavigationStack {
                 if let selected {
                     MioMessageView(
                         store: store,
@@ -155,16 +151,13 @@ struct MioView: View {
                         onCompose: { composing = $0 },
                         onDeleted: { path.removeAll() }
                     )
-                    // Rebuilt when the choice changes: the message view holds
-                    // its own scroll position and its own web view, and reusing
-                    // it leaves the next message opened halfway down.
+                    // Each message retains its own reader/scroll identity.
                     .id(selected.id)
                 } else {
                     noSelection
                 }
             }
         }
-        .navigationSplitViewStyle(.balanced)
     }
 
     private var listColumn: some View {
@@ -248,7 +241,7 @@ struct MioView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 11)
-            .background(.regularMaterial, in: Capsule())
+            .background(Neo.surface, in: Capsule())
             .overlay(Capsule().strokeBorder(Color.primary.opacity(0.06), lineWidth: 1))
             .shadow(color: .black.opacity(0.14), radius: 10, y: 3)
             .padding(.top, 8)
@@ -329,7 +322,7 @@ struct MioView: View {
                         .frame(width: 38, height: 38)
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .accessibilityLabel(Text("Folders"))
                 .accessibilityValue(Text(store.selectedFolder?.name ?? ""))
 
@@ -354,7 +347,7 @@ struct MioView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.tertiary)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .accessibilityLabel(Text("Clear search"))
                 } else {
                     Image(systemName: "magnifyingglass")
@@ -375,7 +368,7 @@ struct MioView: View {
             .padding(.top, prefersSplitLayout ? 4 : 10)
             .padding(.bottom, 10)
         }
-        .background(.ultraThinMaterial)
+        .background(Neo.surface)
     }
 
     /// "Search in Inbox" — the folder is named, because in a mail app the
@@ -456,7 +449,7 @@ struct MioView: View {
                         ) {
                             rowLabel(message)
                         }
-                        .contextMenu { rowMenu(message) }
+                        .neoContextMenu { rowMenu(message) }
                     }
 
                     if let total = store.currentList.value?.totalText, store.query.isEmpty {
@@ -733,7 +726,7 @@ private struct MioSwipeRow<Content: View>: View {
                 .frame(maxHeight: .infinity)
                 .background(tint)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityLabel(label)
     }
 

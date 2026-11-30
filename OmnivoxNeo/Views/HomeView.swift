@@ -6,31 +6,14 @@ struct HomeView: View {
         case lea
         case mio
         case me
+        case neoApps
     }
 
     @ObservedObject var model: AppModel
     @StateObject private var lea: LeaStore
     @StateObject private var mio: MioStore
     @State private var selection: Tab
-
-    #if os(iOS)
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
-
-    /// Whether there is room to show a list and what it points at side by side.
-    ///
-    /// Decided once, here, and handed down: every screen that can split needs
-    /// the same answer, and asking the size class in each of them is how two
-    /// screens end up disagreeing about what device they are on. A Mac window
-    /// is always wide enough; an iPhone, and an iPad running two apps in a
-    /// narrow slice, are not.
-    private var prefersSplitLayout: Bool {
-        #if os(iOS)
-        horizontalSizeClass == .regular
-        #else
-        true
-        #endif
-    }
+    @ObservedObject private var neoInbox = NeoAppImportInbox.shared
 
     init(model: AppModel) {
         self.model = model
@@ -50,7 +33,9 @@ struct HomeView: View {
         )
 
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--demo-me") {
+        if ProcessInfo.processInfo.arguments.contains("--demo-neo-apps") {
+            _selection = State(initialValue: .neoApps)
+        } else if ProcessInfo.processInfo.arguments.contains("--demo-me") {
             _selection = State(initialValue: .me)
         } else {
             _selection = State(initialValue: .schedule)
@@ -60,52 +45,41 @@ struct HomeView: View {
         #endif
     }
 
-    /// Four tabs, and every one of them is a place rather than a feed.
+    /// Each tab is a destination with its own navigation state.
     ///
     /// Agenda and Updates used to sit here too. They were two views of the same
     /// portal data — dated items and freshly-changed items — and splitting them
     /// across two tabs meant a student had to guess which one held the thing
     /// they half-remembered. They are now one screen behind the bell on Home.
     var body: some View {
-        TabView(selection: $selection) {
-            ScheduleView(model: model)
-                .tabItem {
-                    Label("Home", systemImage: "house.fill")
+        NeoTabScaffold(selection: $selection, items: [
+            NeoTabItem(id: Tab.schedule, title: Loc.text("Home"), symbol: "house.fill"),
+            NeoTabItem(id: Tab.lea, title: Loc.text(model.institution.conventions.courseworkDisplayName), symbol: "books.vertical.fill", badge: lea.unreadCount),
+            NeoTabItem(id: Tab.mio, title: Loc.text(model.institution.conventions.messagingDisplayName), symbol: "envelope.fill", badge: mio.unreadCount),
+            NeoTabItem(id: Tab.neoApps, title: "Neo Apps", symbol: "square.grid.2x2.fill"),
+            NeoTabItem(id: Tab.me, title: Loc.text("Account"), symbol: "person.crop.circle.fill")
+        ]) { tab in
+            switch tab {
+            case .schedule: ScheduleView(model: model)
+            case .lea: LeaView(model: model, store: lea)
+            case .mio: MioView(model: model, store: mio)
+            case .neoApps:
+                if let profileID = model.activeProfileID {
+                    NeoAppsView(profileID: profileID,
+                                profileName: model.activeProfile?.accountLabel ?? Loc.text("Account"),
+                                canPresent: model.screen == .schedule)
+                } else {
+                    ContentUnavailableView("Neo Apps", systemImage: "square.grid.2x2", description: Text("Sign in to use Neo Apps.", tableName: "NeoApps"))
                 }
-                .tag(Tab.schedule)
-
-            // Coursework sits second: after Home it is the thing school is
-            // actually made of, and the one most days start with.
-            LeaView(model: model, store: lea)
-                .tabItem {
-                    Label(
-                        LocalizedStringKey(model.institution.conventions.courseworkDisplayName),
-                        systemImage: "books.vertical.fill"
-                    )
-                }
-                .badge(lea.unreadCount)
-                .tag(Tab.lea)
-
-            // Messages next to it, under the name the college actually uses
-            // rather than "Messages": a teacher who says "check your MIO" has
-            // named a place, and a tab called something else is not it.
-            MioView(model: model, store: mio)
-                .tabItem {
-                    Label(
-                        LocalizedStringKey(model.institution.conventions.messagingDisplayName),
-                        systemImage: "envelope.fill"
-                    )
-                }
-                .badge(mio.unreadCount)
-                .tag(Tab.mio)
-
-            MeView(model: model)
-                .tabItem {
-                    Label("Account", systemImage: "person.crop.circle.fill")
-                }
-                .tag(Tab.me)
+            case .me: MeView(model: model)
+            }
         }
-        .environment(\.prefersSplitLayout, prefersSplitLayout)
+        .onChange(of: neoInbox.pending.first?.id, initial: true) { _, id in
+            if id != nil && model.screen == .schedule { selection = .neoApps }
+        }
+        .onChange(of: model.screen) { _, screen in
+            if screen == .schedule && !neoInbox.pending.isEmpty { selection = .neoApps }
+        }
         // Said once, over everything, rather than per screen. Which half of
         // the app is real right now is a fact about the session, not about
         // whichever tab happens to be open.
@@ -159,7 +133,7 @@ struct HomeView: View {
             guard !Task.isCancelled, model.portalIsIdle else { return }
             mio.loadIfNeeded()
         }
-        .sheet(isPresented: $model.showTOTPSetupPrompt) {
+        .neoSheet(isPresented: $model.showTOTPSetupPrompt) {
             FirstTimeTOTPPromptView(model: model)
                 // A swipe down is an answer too. Without this it was the one
                 // remaining way to be asked again tomorrow.

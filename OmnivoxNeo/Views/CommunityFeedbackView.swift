@@ -26,13 +26,13 @@ struct CommunityFeedbackView: View {
             reportButton
         }
         .background(NeoBackground())
-        .navigationTitle("Feedback and Roadmap")
+        .neoNavigationTitle("Feedback and Roadmap")
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
+        .neoToolbar {
+            NeoToolbarItem(placement: .primaryAction) {
+                NeoMenu {
                     Button {
                         openURL(CommunityFeedbackService.repositoryIssuesURL)
                     } label: {
@@ -46,7 +46,7 @@ struct CommunityFeedbackView: View {
                 }
             }
         }
-        .sheet(isPresented: $isSubmitting) {
+        .neoSheet(isPresented: $isSubmitting) {
             FeedbackSubmissionView { outcome in
                 isSubmitting = false
                 guard case .closed(let issue) = outcome else { return }
@@ -59,7 +59,7 @@ struct CommunityFeedbackView: View {
             }
         }
         .task { service.loadIfNeeded() }
-        .alert(
+        .neoAlert(
             "Thank You",
             isPresented: Binding(
                 get: { submittedIssueNumber != nil },
@@ -100,14 +100,14 @@ struct CommunityFeedbackView: View {
     // MARK: - Filter
 
     private var filterControl: some View {
-        Picker("Show", selection: $filter.animation(.easeInOut(duration: 0.18))) {
+        NeoPicker("Show", selection: $filter.animation(.easeInOut(duration: 0.18))) {
             ForEach(CommunityIssueFilter.allCases) { option in
                 // Wrapped, not passed straight in: `Text(aString)` picks the
                 // verbatim initializer and ships the English through.
                 Text(LocalizedStringKey(option.title)).tag(option)
             }
         }
-        .pickerStyle(.segmented)
+        .neoPickerStyle(.segmented)
         .labelsHidden()
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -120,7 +120,7 @@ struct CommunityFeedbackView: View {
     private var roadmap: some View {
         let groups = service.groups(matching: filter)
 
-        List {
+        NeoList {
             if let warning = service.staleWarning {
                 Section {
                     SessionErrorBanner(
@@ -148,7 +148,7 @@ struct CommunityFeedbackView: View {
                     ForEach(groups, id: \.group) { entry in
                         Section {
                             ForEach(entry.issues) { issue in
-                                NavigationLink {
+                                NeoNavigationLink {
                                     CommunityIssueDetailView(issue: issue, service: service)
                                 } label: {
                                     CommunityIssueRow(issue: issue)
@@ -245,7 +245,7 @@ struct CommunityFeedbackView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button("Try Again") { service.refresh() }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(NeoControlStyle(emphasis: .secondary))
                     .padding(.top, 2)
             }
             .frame(maxWidth: .infinity)

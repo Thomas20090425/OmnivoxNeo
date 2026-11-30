@@ -347,7 +347,13 @@
         }
       }
     },
+    "%lld points" : {
+
+    },
     "%lld pt" : {
+
+    },
+    "%lld unread" : {
 
     },
     "%lld upcoming" : {
@@ -840,6 +846,9 @@
         }
       }
     },
+    "Actions" : {
+
+    },
     "Add Account" : {
       "localizations" : {
         "fr" : {
@@ -1179,6 +1188,16 @@
     },
     "App version: %@" : {
 
+    },
+    "Apply Color" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appliquer la couleur"
+          }
+        }
+      }
     },
     "Archive" : {
       "localizations" : {
@@ -1819,12 +1838,32 @@
         }
       }
     },
+    "Clear Search" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer la recherche"
+          }
+        }
+      }
+    },
     "Click the **Copy** button next to the code." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cliquez sur le bouton **Copier** à côté du code."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
           }
         }
       }
@@ -1879,6 +1918,9 @@
           }
         }
       }
+    },
+    "Color #%@" : {
+
     },
     "Colour" : {
       "localizations" : {
@@ -2293,6 +2335,9 @@
         }
       }
     },
+    "Dismiss Menu" : {
+
+    },
     "Document" : {
       "localizations" : {
         "fr" : {
@@ -2362,6 +2407,9 @@
           }
         }
       }
+    },
+    "Drag to resize. Use the arrow keys when focused." : {
+
     },
     "Dramatic Arts" : {
       "localizations" : {
@@ -3043,6 +3091,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Port"
+          }
+        }
+      }
+    },
+    "Hex Color" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur hexadécimale"
           }
         }
       }
@@ -4024,6 +4082,9 @@
     "Needs %@" : {
 
     },
+    "Neo Apps" : {
+
+    },
     "Neo offers a built-in authenticator that generates verification codes right in the app. Or, you can keep using the official OmniVox Mobile app for codes—both options work great!" : {
       "localizations" : {
         "fr" : {
@@ -4671,6 +4732,7 @@
       }
     },
     "Nothing Open" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -4872,6 +4934,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fonctionne uniquement sur cet appareil, par sécurité"
+          }
+        }
+      }
+    },
+    "Opacity" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opacité"
           }
         }
       }
@@ -5178,6 +5250,7 @@
       }
     },
     "Pick a class on the left to see it here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -5346,6 +5419,9 @@
           }
         }
       }
+    },
+    "price = 18\nhours = 22\nprice * hours =\nln(e^2) =\nsin(pi/2) =" : {
+
     },
     "Print" : {
       "localizations" : {
@@ -5824,6 +5900,16 @@
         }
       }
     },
+    "Resize Sidebar" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redimensionner la colonne"
+          }
+        }
+      }
+    },
     "Return to Sign In" : {
       "localizations" : {
         "fr" : {
@@ -6000,6 +6086,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sélection de votre application d’authentification…"
+          }
+        }
+      }
+    },
+    "Selection" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélection"
           }
         }
       }
@@ -6211,6 +6307,16 @@
     },
     "Showing what is saved on this device." : {
 
+    },
+    "Shows available actions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les actions disponibles"
+          }
+        }
+      }
     },
     "Shows event details" : {
       "localizations" : {
@@ -6510,6 +6616,9 @@
           }
         }
       }
+    },
+    "Submission Unavailable" : {
+
     },
     "Submitted" : {
       "localizations" : {
@@ -7667,6 +7776,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation de votre authentificateur enregistré."
+          }
+        }
+      }
+    },
+    "Value" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeur"
           }
         }
       }

@@ -20,6 +20,10 @@ struct OmnivoxNeoApp: App {
             VersionGate {
                 ContentView()
             }
+            .neoUIRoot()
+            .onOpenURL { url in
+                NeoAppImportInbox.shared.receive(url)
+            }
         }
         #if os(macOS)
         .defaultSize(width: 720, height: 860)

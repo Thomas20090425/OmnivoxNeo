@@ -23,7 +23,7 @@ struct PersonalizationSettingsView: View {
     }
 
     var body: some View {
-        List {
+        NeoList {
             Section {
                 LazyVGrid(columns: columns, spacing: 14) {
                     ForEach(AccentChoice.allCases) { choice in
@@ -112,7 +112,7 @@ struct PersonalizationSettingsView: View {
                 // above, because "a picture from my camera roll" and "a
                 // picture somebody else made" are different enough decisions
                 // that merging them into one button would be a riddle.
-                NavigationLink {
+                NeoNavigationLink {
                     CommunityWallpaperView()
                 } label: {
                     HStack(spacing: 14) {
@@ -151,7 +151,7 @@ struct PersonalizationSettingsView: View {
                                 .monospacedDigit()
                         }
 
-                        Slider(
+                        NeoSlider(
                             value: blurBinding,
                             in: 0...Personalization.maximumWallpaperBlur,
                             step: 2
@@ -189,7 +189,7 @@ struct PersonalizationSettingsView: View {
             }
 
             Section {
-                Picker(
+                NeoPicker(
                     selection: Binding(
                         get: { personalization.gradeChartScale },
                         set: { personalization.setGradeChartScale($0) }
@@ -213,14 +213,14 @@ struct PersonalizationSettingsView: View {
         }
         #if os(iOS)
         .listStyle(.insetGrouped)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         .onChange(of: photoSelection) { _, item in
             guard let item else { return }
             Task { await load(item) }
         }
         // A system sheet moves clear of Duo's folding region as the pose
         // changes; a custom full-screen crop overlay would not.
-        .sheet(item: $pendingCrop) { pending in
+        .neoSheet(item: $pendingCrop) { pending in
             WallpaperCropView(image: pending.image) {
                 pendingCrop = nil
             } onConfirm: { cropped in
@@ -239,12 +239,12 @@ struct PersonalizationSettingsView: View {
                 }
             }
             .presentationDetents([.large])
-            .interactiveDismissDisabled()
+            .neoInteractiveDismissDisabled()
         }
         #endif
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle("Personalization")
+        .neoNavigationTitle("Personalization")
     }
 
     private func swatch(for choice: AccentChoice) -> some View {
@@ -280,7 +280,7 @@ struct PersonalizationSettingsView: View {
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityLabel(Loc.text(choice.title))
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
@@ -337,7 +337,7 @@ struct PersonalizationSettingsView: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
 

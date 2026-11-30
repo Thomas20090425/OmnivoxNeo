@@ -20,6 +20,7 @@ struct ContentView: View {
     @StateObject private var profileStore = PortalProfileStore.shared
     @ObservedObject private var language = AppLanguageStore.shared
     @ObservedObject private var personalization = Personalization.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -47,7 +48,7 @@ struct ContentView: View {
         // Account operations survive the session rebuild that carries them out,
         // so the message they leave behind is shown here rather than by the
         // model that no longer exists.
-        .alert(
+        .neoAlert(
             "Account Already Added",
             isPresented: Binding(
                 get: { profileStore.accountNotice != nil },
@@ -59,9 +60,13 @@ struct ContentView: View {
             Text(profileStore.accountNotice ?? "")
         }
         .task {
+            NeoAppImportInbox.shared.collectSharedFiles()
             _ = profileStore.resolveActiveProfile(
                 defaultInstitutionID: SchoolCatalog.default.id
             )
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { NeoAppImportInbox.shared.collectSharedFiles() }
         }
     }
 }

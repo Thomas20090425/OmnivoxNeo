@@ -81,9 +81,9 @@ struct LeaGradesView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text("Grades"))
+        .neoNavigationTitle(Text("Grades"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
         .task { store.loadGrades(for: course) }
         .refreshable { store.reloadGrades(for: course) }
@@ -158,8 +158,8 @@ struct LeaGradesView: View {
                 // The scale lives on the chart as well as in Settings. A
                 // preference about one graph is findable next to that graph and
                 // very nearly invisible at the bottom of a page about wallpaper.
-                Menu {
-                    Picker(
+                NeoMenu {
+                    NeoPicker(
                         "Chart Scale",
                         selection: Binding(
                             get: { personalization.gradeChartScale },
@@ -668,7 +668,7 @@ private struct TeacherComment: View {
                     withAnimation(.easeInOut(duration: 0.2)) { isExpanded.toggle() }
                 }
                 .font(.caption.weight(.semibold))
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .foregroundStyle(tint)
             }
         }

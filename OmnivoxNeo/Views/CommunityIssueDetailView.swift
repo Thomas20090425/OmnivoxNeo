@@ -44,9 +44,9 @@ struct CommunityIssueDetailView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text(verbatim: "#\(issue.number)"))
+        .neoNavigationTitle(Text(verbatim: "#\(issue.number)"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
     }
 
@@ -259,7 +259,7 @@ struct CommunityIssueDetailView: View {
                 Label("Read the Full Thread on GitHub", systemImage: "safari")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(NeoControlStyle(emphasis: .secondary))
 
             Text("Opens in your browser. Replies, related changes and the full history live there.")
                 .font(.footnote)

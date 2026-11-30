@@ -38,7 +38,7 @@ struct AgreementConsentRow: View {
                 .foregroundStyle(acceptance.hasAcceptedCurrent ? Neo.accent : Color.secondary)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
             .accessibilityLabel("I accept the agreements")
             .accessibilityAddTraits(acceptance.hasAcceptedCurrent ? [.isSelected] : [])
 
@@ -49,7 +49,7 @@ struct AgreementConsentRow: View {
         }
         .padding(.horizontal, 2)
         .animation(.easeInOut(duration: 0.15), value: acceptance.hasAcceptedCurrent)
-        .sheet(item: $reading) { document in
+        .neoSheet(item: $reading) { document in
             LegalDocumentSheet(document: document)
         }
     }
@@ -77,7 +77,7 @@ struct AgreementConsentRow: View {
                 .foregroundStyle(Neo.accent)
                 .underline()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
     }
 
     private var collegeSentence: some View {

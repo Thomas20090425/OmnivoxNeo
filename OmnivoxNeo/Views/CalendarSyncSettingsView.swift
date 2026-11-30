@@ -41,8 +41,8 @@ struct CalendarSyncSettingsView: View {
     private var hasAccess: Bool { access == .full }
 
     var body: some View {
-        NavigationStack {
-            List {
+        NeoNavigationStack {
+            NeoList {
                 accessSection
                 categoriesSection
 
@@ -53,13 +53,13 @@ struct CalendarSyncSettingsView: View {
             }
             #if os(iOS)
             .listStyle(.insetGrouped)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle("Calendar")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+            .neoNavigationTitle("Calendar")
+            .neoToolbar {
+                NeoToolbarItem(placement: .confirmationAction) {
                     Button {
                         dismiss()
                     } label: {
@@ -137,7 +137,7 @@ struct CalendarSyncSettingsView: View {
     private var categoriesSection: some View {
         Section {
             ForEach(PortalCalendarEvent.Category.agendaCategories, id: \.self) { category in
-                Toggle(isOn: binding(for: category)) {
+                NeoToggle(isOn: binding(for: category)) {
                     HStack(spacing: 12) {
                         Circle()
                             .fill(category.tint)
@@ -165,7 +165,7 @@ struct CalendarSyncSettingsView: View {
 
     private var reminderSection: some View {
         Section {
-            Picker("Remind Me", selection: reminderBinding) {
+            NeoPicker("Remind Me", selection: reminderBinding) {
                 ForEach(CalendarReminderLead.allCases) { lead in
                     Text(lead.title).tag(lead)
                 }

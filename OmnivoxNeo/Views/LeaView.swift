@@ -1,11 +1,6 @@
 import SwiftUI
 
-/// Somewhere a course card can send you.
-///
-/// A value rather than a view, because on a big screen the destination is not
-/// pushed at all — it is what the other half of the window is showing, and a
-/// column cannot be driven by a `NavigationLink` that already holds its own
-/// answer. Phones use the same values and simply push them.
+/// A destination in the coursework navigation stack.
 enum LeaRoute: Hashable {
     case course(LeaCourse)
     case documents(LeaCourse)
@@ -50,48 +45,19 @@ struct LeaView: View {
     /// Which course cards have their summary open. Empty at launch: the cards
     /// start folded so the whole term fits on one screen.
     @State private var expanded: Set<String> = []
-    /// One path for both presentations. The first route is the detail column's
-    /// root at regular width; later routes are pushed inside that column. On
-    /// a compact display the entire path is a single navigation stack.
+    /// One navigation path survives window resizing, folding, and unfolding.
     @State private var path: [LeaRoute] = []
-    @State private var columns: NavigationSplitViewVisibility = .doubleColumn
-    /// Only the currently open submission keeps a live form. This belongs to
-    /// Léa's profile-scoped tab, not to either width-specific navigation tree.
     @State private var assignmentSession: LeaAssignmentWebSession?
     @State private var readerSession: LeaReaderSession?
 
-    private var selected: LeaRoute? { path.last }
-    private var detailRoot: LeaRoute? { path.first }
-
-    /// Keep a disappearing navigation container from clearing the route as
-    /// SwiftUI replaces it during a fold or unfold.
-    private var compactPath: Binding<[LeaRoute]> {
-        Binding(
-            get: { path },
-            set: { if !prefersSplitLayout { path = $0 } }
-        )
-    }
-
-    private var splitDetailPath: Binding<[LeaRoute]> {
-        Binding(
-            get: { Array(path.dropFirst()) },
-            set: { destinations in
-                guard prefersSplitLayout, let detailRoot else { return }
-                path = [detailRoot] + destinations
-            }
-        )
-    }
-
-    @Environment(\.prefersSplitLayout) private var prefersSplitLayout
     @Environment(\.sessionLimitation) private var limitation
 
     var body: some View {
-        Group {
-            if prefersSplitLayout {
-                splitBody
-            } else {
-                stackBody
-            }
+        NeoNavigationStack(path: $path) {
+            stream
+                .neoNavigationDestination(for: LeaRoute.self) { route in
+                    destination(for: route)
+                }
         }
         // Nothing is fetched while the college is out of reach. A read that
         // is certain to fail is not worth the error it produces.
@@ -108,8 +74,7 @@ struct LeaView: View {
             guard limitation == nil, model.portalIsIdle else { return }
             store.loadIfNeeded()
         }
-        // A different term is a different set of courses. Clear the shared
-        // route in both presentations, including while the display resizes.
+        // A different term is a different set of courses.
         .onChange(of: store.selectedTerm) { path.removeAll() }
         .onChange(of: path) { _, newPath in
             if let assignmentSession {
@@ -121,8 +86,7 @@ struct LeaView: View {
                 }
                 if !stillShowingSubmission {
                     self.assignmentSession = nil
-                    // A compact/split swap also calls onDisappear on its old
-                    // sheet, so only refresh on an actual route change.
+                    // Refresh only after the submission actually closes.
                     store.refresh()
                 }
             }
@@ -140,49 +104,6 @@ struct LeaView: View {
                 }
             }
         }
-    }
-
-    // MARK: - One column, or two
-
-    private var stackBody: some View {
-        NavigationStack(path: compactPath) {
-            stream
-                .navigationDestination(for: LeaRoute.self) { route in
-                    destination(for: route)
-                }
-        }
-    }
-
-    /// The same stream, kept at phone width, with whatever it points at open
-    /// beside it.
-    ///
-    /// Léa is where a student goes to look something up mid-class: what the
-    /// homework was, what they got, which handout. On an iPad that meant
-    /// opening a course, reading one line, going back, opening the next — and
-    /// the list of courses vanishing each time. Side by side, the looking-up
-    /// happens without ever losing the place you were looking from.
-    private var splitBody: some View {
-        NavigationSplitView(columnVisibility: $columns) {
-            stream
-                .navigationSplitViewColumnWidth(
-                    min: SplitColumn.minWidth,
-                    ideal: SplitColumn.idealWidth,
-                    max: SplitColumn.maxWidth
-                )
-        } detail: {
-            NavigationStack(path: splitDetailPath) {
-                if let detailRoot {
-                    destination(for: detailRoot)
-                        .navigationDestination(for: LeaRoute.self) { route in
-                            destination(for: route)
-                        }
-                        .id(detailRoot)
-                } else {
-                    noSelection
-                }
-            }
-        }
-        .navigationSplitViewStyle(.balanced)
     }
 
     private var stream: some View {
@@ -203,29 +124,17 @@ struct LeaView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(model.institution.conventions.courseworkDisplayName)
+        .neoNavigationTitle(model.institution.conventions.courseworkDisplayName)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.large)
+        .neoNavigationBarTitleDisplayMode(.large)
         #endif
         // The same menu, hung off the title itself, so the term is still
         // switchable once the chip has scrolled away under the collapsed
         // navigation bar.
-        .toolbarTitleMenu { termMenuItems }
+        .neoToolbarTitleMenu { termMenuItems }
     }
 
-    private var noSelection: some View {
-        ZStack {
-            NeoBackground()
-            ContentUnavailableView(
-                "Nothing Open",
-                systemImage: "books.vertical",
-                description: Text("Pick a class on the left to see it here.")
-            )
-        }
-    }
-
-    /// Where each of a card's rows goes. One place, so a phone pushing it and
-    /// an iPad showing it beside the list cannot drift apart.
+    /// Every course opens in the same stack, with the standard back gesture.
     @ViewBuilder
     private func destination(for route: LeaRoute) -> some View {
         switch route {
@@ -304,7 +213,7 @@ struct LeaView: View {
     private var termChip: some View {
         if store.terms.count > 1 {
             HStack(spacing: 8) {
-                Menu {
+                NeoMenu {
                     termMenuItems
                 } label: {
                     HStack(spacing: 5) {
@@ -332,7 +241,7 @@ struct LeaView: View {
 
     @ViewBuilder
     private var termMenuItems: some View {
-        Picker(
+        NeoPicker(
             "Term",
             selection: Binding(
                 get: { store.selectedTerm ?? store.terms.first },
@@ -387,10 +296,6 @@ struct LeaView: View {
                         store: store,
                         course: course,
                         title: store.displayTitle(for: course),
-                        // Nil means "push it"; a closure means there is a
-                        // second column waiting for it.
-                        onSelect: prefersSplitLayout ? { path = [$0] } : nil,
-                        selection: selected,
                         // Held here rather than inside the card: a lazy stack
                         // rebuilds a card that scrolls far enough away, and a
                         // section would fold itself back up on the way past.
@@ -409,19 +314,10 @@ struct LeaView: View {
     }
 }
 
-/// A card that acknowledges the tap without bouncing.
-///
-/// A small, quick scale is the whole effect: this is a list of links, not
-/// something being thrown, and it is skipped entirely when the reader has asked
-/// for less motion.
-struct LeaPressStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
+/// Course cards share the framework's pointer, activation and focus behavior.
+struct LeaPressStyle: PrimitiveButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.975 : 1)
-            .opacity(configuration.isPressed ? 0.88 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+        NeoControlStyle().makeBody(configuration: configuration)
     }
 }
 
@@ -438,13 +334,6 @@ struct LeaCourseCard: View {
     let course: LeaCourse
     /// The course's proper name, which Léa's own card does not carry in full.
     let title: String
-    /// Set when the destination opens in a column beside this one rather than
-    /// on top of it. Nil on a phone, where a link that pushes is the right
-    /// control and comes with the back gesture for free.
-    var onSelect: ((LeaRoute) -> Void)?
-    /// What that column is currently showing, so the card can say which of its
-    /// rows the reader is looking at.
-    var selection: LeaRoute?
     /// Folded away until asked for, so six courses fit on one screen.
     @Binding var isExpanded: Bool
 
@@ -484,7 +373,7 @@ struct LeaCourseCard: View {
                             .padding(.trailing, 14)
                             .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .accessibilityLabel(isExpanded ? Text("Hide summary") : Text("Show summary"))
                 }
             }
@@ -511,11 +400,6 @@ struct LeaCourseCard: View {
                         )
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
-                        .background(
-                            selection == route(for: row.destination)
-                                ? identity.start.opacity(0.12)
-                                : Color.clear
-                        )
                         .contentShape(Rectangle())
                     }
                 }
@@ -524,14 +408,14 @@ struct LeaCourseCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Neo.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .contextMenu {
+        .neoContextMenu {
             Button {
                 isEditingAppearance = true
             } label: {
                 Label("Change Icon", systemImage: "paintbrush")
             }
         }
-        .sheet(isPresented: $isEditingAppearance) {
+        .neoSheet(isPresented: $isEditingAppearance) {
             CourseAppearanceEditor(code: course.code, title: title)
         }
     }
@@ -713,24 +597,12 @@ struct LeaCourseCard: View {
         }
     }
 
-    /// The one control that is a push on a phone and a choice on an iPad.
-    ///
-    /// Written once because the two have to stay the same thing: a row that
-    /// pushed on one and did nothing on the other is the exact bug that comes
-    /// of writing the link twice.
-    @ViewBuilder
     private func link<Label: View>(
         to route: LeaRoute,
         @ViewBuilder label: () -> Label
     ) -> some View {
-        if let onSelect {
-            Button { onSelect(route) } label: { label() }
-                .buttonStyle(LeaPressStyle())
-                .accessibilityAddTraits(selection == route ? .isSelected : [])
-        } else {
-            NavigationLink(value: route) { label() }
-                .buttonStyle(LeaPressStyle())
-        }
+        NeoNavigationLink(value: route) { label() }
+            .buttonStyle(LeaPressStyle())
     }
 }
 
@@ -941,7 +813,7 @@ struct LeaFailureCard: View {
 
             Button("Try Again", action: retry)
                 .font(.subheadline.weight(.medium))
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .foregroundStyle(Neo.accent)
         }
         .padding(16)

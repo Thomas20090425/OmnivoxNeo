@@ -15,7 +15,7 @@ struct VerificationView: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             Group {
                 if model.autoTOTPInProgress {
                     automaticSignIn
@@ -29,16 +29,16 @@ struct VerificationView: View {
             // the college is holding sign-in up and there is nothing here to
             // prove — reads as one more step in a flow that has in fact
             // stopped.
-            .navigationTitle(
+            .neoNavigationTitle(
                 model.verificationState.mode == .schoolActionRequired
                     ? Text("Before You Sign In")
                     : Text("Verify It’s You")
             )
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .cancellationAction) {
                     Button {
                         model.usePasswordInstead()
                     } label: {
@@ -46,7 +46,7 @@ struct VerificationView: View {
                     }
                 }
 
-                ToolbarItem(placement: .primaryAction) {
+                NeoToolbarItem(placement: .primaryAction) {
                     if model.verificationIsBusy {
                         ProgressView().controlSize(.small)
                     }
@@ -55,7 +55,7 @@ struct VerificationView: View {
         }
         .onChange(of: model.verificationState.mode) { _, _ in resetCode() }
         .onChange(of: model.verificationState.destination) { _, _ in resetCode() }
-        .alert("Log Out of OmniVox?", isPresented: $showsLogOutConfirmation) {
+        .neoAlert("Log Out of OmniVox?", isPresented: $showsLogOutConfirmation) {
             Button("Log Out", role: .destructive) { model.signOut() }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -251,7 +251,7 @@ struct VerificationView: View {
                         .padding(.vertical, 13)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .disabled(model.verificationIsBusy)
                 }
             }

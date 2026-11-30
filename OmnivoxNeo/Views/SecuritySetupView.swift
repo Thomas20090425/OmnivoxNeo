@@ -64,7 +64,7 @@ struct SecuritySetupView: View {
 
                 Spacer()
 
-                Toggle("", isOn: $protectsSchedule)
+                NeoToggle("", isOn: $protectsSchedule)
                     .labelsHidden()
                     .tint(Neo.accent)
                     .disabled(!model.biometricCapability.isAvailable)
@@ -100,7 +100,7 @@ struct SecuritySetupView: View {
 
                 Spacer()
 
-                Toggle("", isOn: $keepsInformationOnDevice)
+                NeoToggle("", isOn: $keepsInformationOnDevice)
                     .labelsHidden()
                     .tint(Neo.accent)
                     .disabled(!protectsSchedule || !model.biometricCapability.isAvailable)

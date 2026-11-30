@@ -31,8 +31,8 @@ struct ProfileSwitcherView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
+        NeoNavigationStack {
+            NeoList {
                 Section {
                     ForEach(orderedProfiles) { profile in
                         row(for: profile)
@@ -51,7 +51,7 @@ struct ProfileSwitcherView: View {
                             Label("Add Account", systemImage: "plus.circle.fill")
                         }
                     } else {
-                        Menu {
+                        NeoMenu {
                             ForEach(Institution.all) { institution in
                                 Button(institution.displayName) {
                                     addAccount(at: institution)
@@ -66,12 +66,12 @@ struct ProfileSwitcherView: View {
                 }
             }
             .disabled(isWorking)
-            .navigationTitle("Accounts")
+            .neoNavigationTitle("Accounts")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .confirmationAction) {
                     Button {
                         dismiss()
                     } label: {
@@ -79,7 +79,7 @@ struct ProfileSwitcherView: View {
                     }
                 }
             }
-            .confirmationDialog(
+            .neoConfirmationDialog(
                 removalTitle,
                 isPresented: Binding(
                     get: { pendingRemoval != nil },
@@ -148,14 +148,15 @@ struct ProfileSwitcherView: View {
             .padding(.vertical, 5)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+        .buttonStyle(NeoControlStyle())
+        .neoContextMenu {
             Button(role: .destructive) {
                 pendingRemoval = profile
             } label: {
                 Label("Remove", systemImage: "trash")
             }
         }
+        .accessibilityAction(named: Text("Remove Account")) { pendingRemoval = profile }
         .accessibilityHint(isCurrent ? "Current account" : "Switches to this account")
     }
 

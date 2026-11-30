@@ -39,7 +39,7 @@ struct FirstTimeTOTPPromptView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .animation(.easeInOut(duration: 0.2), value: hasDeclined)
-        .sheet(isPresented: $showSetup) {
+        .neoSheet(isPresented: $showSetup) {
             TOTPGuidedSetupView(model: model)
                 .onDisappear {
                     // Only a finished setup closes this. Backing out of the
@@ -110,7 +110,7 @@ struct FirstTimeTOTPPromptView: View {
                     Text("Maybe Later")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(NeoControlStyle(emphasis: .secondary))
                 .tint(.secondary)
             }
         }

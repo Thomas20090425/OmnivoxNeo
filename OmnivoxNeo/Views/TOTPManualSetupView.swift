@@ -28,7 +28,7 @@ struct TOTPManualSetupView: View {
     ]
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             VStack(spacing: 20) {
                 // Progress
                 HStack(spacing: 8) {
@@ -55,7 +55,7 @@ struct TOTPManualSetupView: View {
                                 currentStep -= 1
                             }
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(NeoControlStyle(emphasis: .secondary))
                     }
 
                     Spacer()
@@ -77,12 +77,12 @@ struct TOTPManualSetupView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Setup Authenticator")
+            .neoNavigationTitle("Setup Authenticator")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .cancellationAction) {
                     Button {
                         dismiss()
                     } label: {
@@ -204,7 +204,7 @@ struct TOTPManualSetupView: View {
                 .font(.title2.bold())
 
             TextField("Paste secret code here", text: $totpSecret)
-                .textFieldStyle(.roundedBorder)
+                .textFieldStyle(NeoTextFieldStyle())
                 .authenticatorSecretInputTraits()
                 .font(.system(.body, design: .monospaced))
 

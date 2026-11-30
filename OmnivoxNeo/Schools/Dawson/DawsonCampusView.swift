@@ -36,8 +36,8 @@ struct DawsonCampusView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
+        NeoNavigationStack {
+            NeoList {
                 Section {
                     TextField("4H.15", text: $query)
                         .focused($queryIsFocused)
@@ -90,16 +90,16 @@ struct DawsonCampusView: View {
                                 }
                                 .contentShape(Rectangle())
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(NeoControlStyle())
                         }
                     }
                 }
             }
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle("Campus")
+            .neoNavigationTitle("Campus")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
+            .neoNavigationBarTitleDisplayMode(.large)
             #endif
             .overlay {
                 if todaysRooms.isEmpty, query.isEmpty {

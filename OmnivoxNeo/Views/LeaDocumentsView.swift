@@ -59,16 +59,16 @@ struct LeaDocumentsView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text("Documents"))
+        .neoNavigationTitle(Text("Documents"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
         .task { store.loadDocuments(for: course) }
         .refreshable { store.reloadDocuments(for: course) }
         // An alert rather than a card at the foot of the page: this is the
         // answer to something the student just tapped, and it has to arrive
         // where they are looking.
-        .alert(
+        .neoAlert(
             Text("Couldn’t open that"),
             isPresented: Binding(get: { downloadError != nil }, set: { if !$0 { downloadError = nil } })
         ) {
@@ -76,7 +76,7 @@ struct LeaDocumentsView: View {
         } message: {
             if let downloadError { Text(downloadError) }
         }
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text(pendingLink?.title ?? ""),
             isPresented: Binding(
                 get: { pendingLink != nil },

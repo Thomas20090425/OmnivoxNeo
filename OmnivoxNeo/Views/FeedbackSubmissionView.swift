@@ -38,7 +38,7 @@ struct FeedbackSubmissionView: View {
     @State private var hasOpenedForm = false
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             Group {
                 if hasOpenedForm {
                     form
@@ -49,12 +49,12 @@ struct FeedbackSubmissionView: View {
             .background(NeoBackground())
             // Not "Send Feedback": that is the heading BugDrop puts on its own
             // form, and two of them stacked reads as a mistake.
-            .navigationTitle("Feedback")
+            .neoNavigationTitle("Feedback")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .cancellationAction) {
                     Button {
                         onFinish(.cancelled)
                     } label: {
@@ -154,7 +154,7 @@ struct FeedbackSubmissionView: View {
                 Button("Open It in a Browser") {
                     openURL(CommunityFeedbackService.feedbackPageURL)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(NeoControlStyle(emphasis: .secondary))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else if !bridge.isReady {

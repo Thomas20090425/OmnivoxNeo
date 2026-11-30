@@ -88,7 +88,7 @@ struct VersionGateNotice: View {
             buttons
         }
         .frame(maxWidth: 360)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
+        .background(Neo.surface, in: RoundedRectangle(cornerRadius: 22))
         .overlay(
             RoundedRectangle(cornerRadius: 22)
                 .strokeBorder(.white.opacity(0.08))
@@ -136,7 +136,7 @@ struct VersionGateNotice: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .frame(height: 50)
     }
 }
@@ -184,7 +184,7 @@ struct VersionGate<Guarded: View>: View {
                 LaunchingView()
             }
         }
-        .sheet(isPresented: Binding(
+        .neoSheet(isPresented: Binding(
             get: { visibleDecision != nil },
             set: { presented in
                 if !presented && !requiresUpdate {
@@ -198,7 +198,7 @@ struct VersionGate<Guarded: View>: View {
                     onUpdate: { service.openUpdateDestination() },
                     onDismiss: { service.dismissForThisLaunch() }
                 )
-                .interactiveDismissDisabled(requiresUpdate)
+                .neoInteractiveDismissDisabled(requiresUpdate)
             }
         }
         .animation(.easeInOut(duration: 0.22), value: service.allowsApp)

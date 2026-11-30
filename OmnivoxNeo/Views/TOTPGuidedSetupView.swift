@@ -29,9 +29,6 @@ struct TOTPGuidedSetupView: View {
     @ObservedObject private var accentStore = Personalization.shared
     @ObservedObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
-    #if os(iOS)
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
 
     @StateObject private var coordinator: SetupCoordinator
 
@@ -42,38 +39,23 @@ struct TOTPGuidedSetupView: View {
 
     var body: some View {
         Group {
-            if usesSideBySideGuide {
-                // On the Duo's open display, the system split view keeps the
-                // instructions and portal on separate sides of the fold.
-                NavigationSplitView {
-                    guideScrollView
-                        .background(Neo.surface)
-                        .navigationSplitViewColumnWidth(min: 280, ideal: 380, max: 460)
-                } detail: {
-                    guidedWebView
-                }
-            } else {
-                // On the narrow outer display, both remain visible. The
-                // instructions scroll independently instead of pushing the
-                // portal entirely off a short screen.
+            #if os(iOS) && compiler(>=6.4)
+            if #available(iOS 27.1, *) {
                 GeometryReader { geometry in
-                    VStack(spacing: 0) {
-                        guideScrollView
-                            .frame(
-                                height: min(
-                                    max(190, geometry.size.height * 0.38),
-                                    geometry.size.height * 0.48
-                                )
-                            )
-                            .background(Neo.surface)
-
-                        Divider()
-                        guidedWebView
+                    if let division = geometry.reservedRegions(kind: .division).first {
+                        layoutAroundDivision(division.frame, in: geometry.size)
+                    } else {
+                        adaptiveLayout
                     }
                 }
+            } else {
+                adaptiveLayout
             }
+            #else
+            adaptiveLayout
+            #endif
         }
-        .interactiveDismissDisabled(coordinator.capturedSecret != nil)
+        .neoInteractiveDismissDisabled(coordinator.capturedSecret != nil)
         .onAppear {
             // Clear clipboard when setup starts
             Pasteboard.clear()
@@ -93,12 +75,60 @@ struct TOTPGuidedSetupView: View {
         }
     }
 
-    private var usesSideBySideGuide: Bool {
-        #if os(iOS)
-        horizontalSizeClass == .regular
-        #else
-        true
-        #endif
+    private var adaptiveLayout: some View {
+        GeometryReader { geometry in
+            if geometry.size.width >= 760 {
+                HStack(spacing: 0) {
+                    guideScrollView
+                        .frame(width: min(430, max(280, geometry.size.width * 0.38)))
+                        .background(Neo.surface)
+                    Rectangle().fill(Neo.separator).frame(width: 1)
+                    guidedWebView.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else {
+                // A narrow app window keeps both the instructions and portal
+                // visible, including Split View and Stage Manager resizing.
+                VStack(spacing: 0) {
+                    guideScrollView
+                        .frame(height: min(max(190, geometry.size.height * 0.38), geometry.size.height * 0.48))
+                        .background(Neo.surface)
+                    Divider()
+                    guidedWebView
+                }
+            }
+        }
+    }
+
+    /// A partial fold reserves an actual rectangle, which can run vertically
+    /// (book pose) or horizontally (laptop pose). Keep each live view entirely
+    /// on its side of that rectangle; the gap already includes Apple's margins.
+    @ViewBuilder
+    private func layoutAroundDivision(_ frame: CGRect, in size: CGSize) -> some View {
+        let visibleFrame = frame.intersection(CGRect(origin: .zero, size: size))
+
+        if visibleFrame.isNull || visibleFrame.isEmpty {
+            adaptiveLayout
+        } else if visibleFrame.height > visibleFrame.width {
+            HStack(spacing: 0) {
+                guideScrollView
+                    .frame(width: max(0, visibleFrame.minX))
+                    .background(Neo.surface)
+                Color.clear
+                    .frame(width: visibleFrame.width)
+                guidedWebView
+                    .frame(width: max(0, size.width - visibleFrame.maxX))
+            }
+        } else {
+            VStack(spacing: 0) {
+                guideScrollView
+                    .frame(height: max(0, visibleFrame.minY))
+                    .background(Neo.surface)
+                Color.clear
+                    .frame(height: visibleFrame.height)
+                guidedWebView
+                    .frame(height: max(0, size.height - visibleFrame.maxY))
+            }
+        }
     }
 
     private var guideScrollView: some View {
@@ -235,7 +265,7 @@ struct TOTPGuidedSetupView: View {
                 coordinator.checkIfDeleted()
             }
             .buttonStyle(PrimaryButtonStyle())
-            .alert("PLEASE READ INSTRUCTIONS", isPresented: $coordinator.deletionError) {
+            .neoAlert("PLEASE READ INSTRUCTIONS", isPresented: $coordinator.deletionError) {
                 Button("OK", role: .cancel) {
                     coordinator.deletionError = false
                 }
@@ -313,7 +343,7 @@ struct TOTPGuidedSetupView: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 6)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(NeoControlStyle(emphasis: .secondary))
                 .controlSize(.small)
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }

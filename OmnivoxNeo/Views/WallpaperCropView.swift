@@ -19,7 +19,7 @@ struct WallpaperCropView: View {
     @State private var committedOffset: CGSize = .zero
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             GeometryReader { geometry in
                 // The outer display, inner display, and a Split View window can
                 // all have different proportions during this one presentation.
@@ -94,13 +94,13 @@ struct WallpaperCropView: View {
                     )
                     committedOffset = offset
                 }
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
+                .neoToolbar {
+                    NeoToolbarItem(placement: .cancellationAction) {
                         Button(action: onCancel) {
                             Label("Cancel", systemImage: "xmark")
                         }
                     }
-                    ToolbarItem(placement: .confirmationAction) {
+                    NeoToolbarItem(placement: .confirmationAction) {
                         Button {
                             onConfirm(renderCrop(in: frame))
                         } label: {
@@ -110,10 +110,9 @@ struct WallpaperCropView: View {
                     }
                 }
             }
-            .navigationTitle("Move and Scale")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.black, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .neoNavigationTitle("Move and Scale")
+            .neoNavigationBarTitleDisplayMode(.inline)
+
         }
         .preferredColorScheme(.dark)
     }

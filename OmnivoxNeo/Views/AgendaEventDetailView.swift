@@ -23,7 +23,7 @@ struct AgendaEventDetailView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     heading
@@ -47,12 +47,12 @@ struct AgendaEventDetailView: View {
             }
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle("Event")
+            .neoNavigationTitle("Event")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .confirmationAction) {
                     Button {
                         dismiss()
                     } label: {
@@ -60,7 +60,7 @@ struct AgendaEventDetailView: View {
                     }
                 }
             }
-            .alert(
+            .neoAlert(
                 "Not Supported Yet",
                 isPresented: Binding(
                     get: { unsupportedLink != nil },
@@ -254,7 +254,7 @@ private struct LinkRow: View {
             .padding(14)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityHint(isPortalInternal ? "Not supported yet" : "Opens in your browser")
     }
 }

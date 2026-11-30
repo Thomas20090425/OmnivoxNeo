@@ -69,12 +69,12 @@ struct LeaTeacherSitesView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(teacher.courseCode)
+        .neoNavigationTitle(teacher.courseCode)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
         .task { store.loadSites(for: teacher) }
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text(pending?.title ?? ""),
             isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
             titleVisibility: .visible

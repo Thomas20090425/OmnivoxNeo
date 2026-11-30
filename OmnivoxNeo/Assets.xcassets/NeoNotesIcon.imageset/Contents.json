@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "NeoNotesIcon.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

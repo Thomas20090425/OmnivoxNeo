@@ -45,7 +45,7 @@ struct LoginView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(NeoBackground())
-        .alert("One School for Now", isPresented: $showsInstitutionMessage) {
+        .neoAlert("One School for Now", isPresented: $showsInstitutionMessage) {
             Button("OK", role: .cancel) {}
         } message: {
             Text("Omnivox Neo currently supports \(model.institution.displayName). More institutions are planned.")
@@ -154,7 +154,7 @@ struct LoginView: View {
                             .frame(width: 44, height: 44)
                             .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NeoControlStyle())
                     .accessibilityLabel(showsPassword ? "Hide password" : "Show password")
                 }
             }
@@ -190,7 +190,7 @@ struct LoginView: View {
                 .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
         }
         .neoCard()
     }

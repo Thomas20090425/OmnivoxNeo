@@ -68,17 +68,14 @@ struct SessionLimitationBanner: View {
                     Text("Sign In")
                         .font(.caption.weight(.semibold))
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(NeoControlStyle(emphasis: .primary))
                 .controlSize(.small)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        // The banner background can span the open display, but its words and
-        // action belong in one readable pane, clear of the Duo's fold.
-        .frame(maxWidth: 380, alignment: .leading)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial)
+        .frame(maxWidth: .infinity)
+        .background(Neo.surface)
         .overlay(alignment: .bottom) {
             Rectangle()
                 .fill(Color.primary.opacity(0.08))

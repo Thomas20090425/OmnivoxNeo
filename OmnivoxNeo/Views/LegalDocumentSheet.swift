@@ -54,7 +54,7 @@ struct LegalDocumentSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             Group {
                 if let fileURL {
                     LocalDocumentWebView(fileURL: fileURL)
@@ -68,12 +68,12 @@ struct LegalDocumentSheet: View {
                     )
                 }
             }
-            .navigationTitle(document.title)
+            .neoNavigationTitle(document.title)
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .confirmationAction) {
                     Button { dismiss() } label: {
                         Label("Done", systemImage: "checkmark")
                     }

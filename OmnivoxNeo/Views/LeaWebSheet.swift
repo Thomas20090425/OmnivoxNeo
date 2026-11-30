@@ -38,12 +38,12 @@ struct LeaWebSheet: View {
                     .tint(Neo.accent)
             }
         }
-        .navigationTitle(session.page.title)
+        .neoNavigationTitle(session.page.title)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         // An upload form wants the whole screen, and the tab bar is not
         // somewhere to go from the middle of handing something in.
-        .toolbar(.hidden, for: .tabBar)
+
         #endif
     }
 }

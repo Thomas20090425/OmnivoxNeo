@@ -43,7 +43,7 @@ struct MioComposeView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             Group {
                 switch session.phase {
                 case .idle, .opening:
@@ -63,15 +63,15 @@ struct MioComposeView: View {
             }
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle(Text(title))
+            .neoNavigationTitle(Text(title))
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+            .neoNavigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
+            .neoToolbar {
                 // Everything here is about a message still being written, so
                 // none of it belongs on the screen that says it has gone.
                 if session.phase != .sent {
-                    ToolbarItem(placement: .cancellationAction) {
+                    NeoToolbarItem(placement: .cancellationAction) {
                         Button {
                             close()
                         } label: {
@@ -79,7 +79,7 @@ struct MioComposeView: View {
                         }
                         .disabled(session.phase == .sending)
                     }
-                    ToolbarItem(placement: .primaryAction) {
+                    NeoToolbarItem(placement: .primaryAction) {
                         if session.phase == .sending {
                             ProgressView()
                         } else {
@@ -98,7 +98,7 @@ struct MioComposeView: View {
                     }
                 }
             }
-            .navigationDestination(isPresented: $isPickingRecipients) {
+            .neoNavigationDestination(isPresented: $isPickingRecipients) {
                 MioRecipientPicker(session: session)
             }
             #if canImport(UIKit)
@@ -113,7 +113,7 @@ struct MioComposeView: View {
             .animation(.easeOut(duration: 0.18), value: focus)
             #endif
         }
-        .sheet(isPresented: Binding(
+        .neoSheet(isPresented: Binding(
             get: { session.uploadWebView != nil },
             set: { if !$0 { Task { await session.finishAttaching() } } }
         )) {
@@ -131,7 +131,7 @@ struct MioComposeView: View {
         // MIO's own version of this question is a table of images asking
         // "Do you wish to save this Mio in your Draft folder?". Same question,
         // asked the way the rest of the system asks things.
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text("Save this as a draft?"),
             isPresented: $isConfirmingClose,
             titleVisibility: .visible
@@ -156,8 +156,8 @@ struct MioComposeView: View {
         // gesture that dismisses the sheet silently answers that question
         // without asking, and the answer it gives is the destructive one. The
         // way out is Cancel.
-        .interactiveDismissDisabled()
-        .alert(
+        .neoInteractiveDismissDisabled()
+        .neoAlert(
             Text("The directory could not be opened."),
             isPresented: $isShowingPickerFailure
         ) {
@@ -229,7 +229,7 @@ struct MioComposeView: View {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(.tertiary)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(NeoControlStyle())
                         .accessibilityLabel(Text("Remove attachment"))
                     }
                 }
@@ -346,7 +346,7 @@ struct MioComposeView: View {
 
                 Divider()
 
-                Toggle(isOn: $session.draft.hidesRecipients) {
+                NeoToggle(isOn: $session.draft.hidesRecipients) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Hide the recipient list")
                             .font(.subheadline)
@@ -485,7 +485,7 @@ struct MioRecipientChips: View {
                     .background(Color.primary.opacity(0.08), in: Capsule())
                     .foregroundStyle(.secondary)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .accessibilityLabel(
                     isExpanded
                         ? Text("Show fewer recipients")
@@ -572,15 +572,15 @@ struct MioUploadSheet: View {
     let onFinish: () -> Void
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             MioPickerWebView(webView: webView)
                 .ignoresSafeArea(edges: .bottom)
-                .navigationTitle(Text("Attach a File"))
+                .neoNavigationTitle(Text("Attach a File"))
                 #if os(iOS)
-                .navigationBarTitleDisplayMode(.inline)
+                .neoNavigationBarTitleDisplayMode(.inline)
                 #endif
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
+                .neoToolbar {
+                    NeoToolbarItem(placement: .cancellationAction) {
                         Button {
                             onFinish()
                         } label: {

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDisplayName</key><string>Import into Neo Apps</string>
+<key>NSExtension</key><dict>
+<key>NSExtensionPointIdentifier</key><string>com.apple.share-services</string>
+<key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).NeoAppsShareViewController</string>
+<key>NSExtensionAttributes</key><dict>
+<key>NSExtensionActivationRule</key><string>extensionItems.@count &gt; 0 AND SUBQUERY(extensionItems, $item, $item.attachments.@count &gt; 0 AND $item.attachments.@count &lt;= 10 AND SUBQUERY($item.attachments, $attachment, (ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "com.adobe.pdf") OR (ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.plain-text")).@count == $item.attachments.@count).@count == extensionItems.@count</string>
+</dict></dict>
+</dict></plist>

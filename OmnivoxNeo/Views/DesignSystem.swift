@@ -333,19 +333,10 @@ extension View {
 ///
 /// Feedback is instant on press and carries no overshoot: nothing here was
 /// thrown or dragged, so a spring bounce would be motion for its own sake.
-struct PrimaryButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
+struct PrimaryButtonStyle: PrimitiveButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        NeoControlStyle(emphasis: .primary).makeBody(configuration: configuration)
             .font(.body.weight(.semibold))
-            .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(
-                Neo.accent.opacity(isEnabled ? 1 : 0.4),
-                in: RoundedRectangle(cornerRadius: Neo.controlRadius, style: .continuous)
-            )
-            .opacity(configuration.isPressed ? 0.78 : 1)
-            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
 }

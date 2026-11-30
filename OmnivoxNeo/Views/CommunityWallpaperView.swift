@@ -103,13 +103,13 @@ struct CommunityWallpaperView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle("Community Wallpapers")
+        .neoNavigationTitle("Community Wallpapers")
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
         .task { library.loadIfNeeded() }
         .refreshable { await library.load() }
-        .alert(
+        .neoAlert(
             "That Wallpaper Could Not Be Downloaded",
             isPresented: Binding(
                 get: { failed != nil },
@@ -120,7 +120,7 @@ struct CommunityWallpaperView: View {
         } message: {
             Text("It needs a connection, and these files are large. Try again on wifi.")
         }
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text("Remove Downloaded Wallpapers?"),
             isPresented: $showsRemoveDownloads,
             titleVisibility: .visible
@@ -192,7 +192,7 @@ struct CommunityWallpaperView: View {
         }
         .buttonStyle(LeaPressStyle())
         .disabled(applying != nil || progress != nil)
-        .contextMenu {
+        .neoContextMenu {
             if isDownloaded {
                 Button(role: .destructive) {
                     library.removeDownload(wallpaper)
@@ -360,7 +360,7 @@ struct CommunityWallpaperView: View {
                 personalization.setAccent(change.from)
                 withAnimation(.easeInOut(duration: 0.2)) { accentChange = nil }
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(NeoControlStyle(emphasis: .secondary))
             .controlSize(.small)
         }
         .padding(14)
@@ -392,7 +392,7 @@ struct CommunityWallpaperView: View {
             } label: {
                 Label("Email a Photo", systemImage: "envelope")
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(NeoControlStyle(emphasis: .secondary))
             .controlSize(.small)
             .padding(.top, 2)
         }
@@ -425,7 +425,7 @@ struct CommunityWallpaperView: View {
                 } label: {
                     Label("Remove Downloads", systemImage: "trash")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(NeoControlStyle(emphasis: .secondary))
                 .controlSize(.small)
                 .padding(.top, 2)
             }
@@ -463,7 +463,7 @@ struct CommunityWallpaperView: View {
             Button("Try Again") {
                 Task { await library.load() }
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(NeoControlStyle(emphasis: .secondary))
             .padding(.top, 2)
         }
         .frame(maxWidth: .infinity)

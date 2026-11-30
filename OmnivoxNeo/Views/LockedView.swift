@@ -68,7 +68,7 @@ struct LockedView: View {
                 Button("Use OmniVox password") {
                     model.usePasswordInstead()
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Neo.accent)
                 .disabled(model.isBusy)

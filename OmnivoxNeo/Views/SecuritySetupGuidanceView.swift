@@ -119,7 +119,7 @@ struct SecuritySetupGuidanceView: View {
                                 currentPage = pages.count - 1
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(NeoControlStyle())
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Neo.accent)
                     } else {

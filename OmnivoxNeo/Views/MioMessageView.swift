@@ -70,12 +70,12 @@ struct MioMessageView: View {
         }
         .scrollContentBackground(.hidden)
         .background(NeoBackground())
-        .navigationTitle(Text("Message"))
+        .neoNavigationTitle(Text("Message"))
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .neoNavigationBarTitleDisplayMode(.inline)
         #endif
-        .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
+        .neoToolbar {
+            NeoToolbarItemGroup(placement: .primaryAction) {
                 Button {
                     store.toggleFlag(message)
                 } label: {
@@ -85,7 +85,7 @@ struct MioMessageView: View {
                     )
                 }
 
-                Menu {
+                NeoMenu {
                     Button {
                         onCompose(.reply(to: message.messageID))
                     } label: {
@@ -128,10 +128,10 @@ struct MioMessageView: View {
             }
         }
         .task { store.loadMessage(message) }
-        .navigationDestination(item: $openFile) { file in
+        .neoNavigationDestination(item: $openFile) { file in
             LeaFileReaderView(file: file)
         }
-        .confirmationDialog(
+        .neoConfirmationDialog(
             Text("Delete This Message?"),
             isPresented: $isConfirmingDelete,
             titleVisibility: .visible

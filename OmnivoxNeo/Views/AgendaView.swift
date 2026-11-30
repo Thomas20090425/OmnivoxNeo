@@ -60,7 +60,7 @@ struct AgendaView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NeoNavigationStack {
             ScrollView {
                 let index = index
 
@@ -96,12 +96,12 @@ struct AgendaView: View {
             .refreshable { model.refreshSchedule() }
             .scrollContentBackground(.hidden)
             .background(NeoBackground())
-            .navigationTitle("Agenda")
+            .neoNavigationTitle("Agenda")
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
+            .neoNavigationBarTitleDisplayMode(.large)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+            .neoToolbar {
+                NeoToolbarItem(placement: .cancellationAction) {
                     Button {
                         dismiss()
                     } label: {
@@ -109,7 +109,7 @@ struct AgendaView: View {
                     }
                 }
 
-                ToolbarItem(placement: .primaryAction) {
+                NeoToolbarItem(placement: .primaryAction) {
                     Button {
                         showsCalendarSync = true
                     } label: {
@@ -117,10 +117,10 @@ struct AgendaView: View {
                     }
                 }
             }
-            .sheet(item: $selectedEvent) { event in
+            .neoSheet(item: $selectedEvent) { event in
                 AgendaEventDetailView(event: event, institution: model.institution)
             }
-            .sheet(isPresented: $showsCalendarSync) {
+            .neoSheet(isPresented: $showsCalendarSync) {
                 CalendarSyncSettingsView(model: model)
             }
         }
@@ -164,7 +164,7 @@ struct AgendaView: View {
                     }
                 }
                 .font(.subheadline.weight(.medium))
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
                 .foregroundStyle(Neo.accent)
             }
             .padding(14)
@@ -253,7 +253,7 @@ struct AgendaView: View {
             }
             .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityAddTraits(isOn ? [.isSelected, .isButton] : .isButton)
     }
 
@@ -308,7 +308,7 @@ struct AgendaView: View {
                                 timeZone: model.institution.timeZone
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(NeoControlStyle())
                         .accessibilityHint("Shows event details")
                     }
                 }
@@ -368,7 +368,7 @@ struct AgendaView: View {
                     }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(NeoControlStyle())
             }
         }
         .padding(16)
@@ -609,7 +609,7 @@ private struct MonthCalendar: View {
                     .frame(width: 44, height: 36)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
             .accessibilityLabel("Previous month")
 
             Button { onSelect(Date()) } label: {
@@ -619,7 +619,7 @@ private struct MonthCalendar: View {
                     .frame(height: 36)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
 
             Button { onStepMonth(1) } label: {
                 Image(systemName: "chevron.right")
@@ -627,7 +627,7 @@ private struct MonthCalendar: View {
                     .frame(width: 44, height: 36)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(NeoControlStyle())
             .accessibilityLabel("Next month")
         }
     }
@@ -694,7 +694,7 @@ private struct DayCell: View {
             .contentShape(Rectangle())
             .opacity(isInMonth ? 1 : 0.32)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NeoControlStyle())
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
     }
